@@ -322,13 +322,15 @@ def cmd_aplicar(a):
     try:
         menu, neg = leer("menu.json"), leer("negocio.json")
         cambios = aplicar_ops(menu, neg, ops)
-        escribir("menu.json", menu)
-        escribir("negocio.json", neg)
+        if menu != leer("menu.json"):
+            escribir("menu.json", menu)
+        if neg != leer("negocio.json"):
+            escribir("negocio.json", neg)
         errores = validar_datos.validar()
         if errores:
             sh("git", "checkout", "--", "sitio/datos")
             raise ValueError("La validación falló: " + "; ".join(errores))
-        tocados = [l[3:] for l in sh("git", "status", "--porcelain").splitlines()]
+        tocados = sh("git", "diff", "--name-only").splitlines()
         if any(not t.startswith("sitio/") for t in tocados):
             raise ValueError(f"Se intentó modificar archivos fuera de sitio/: {tocados}")
         if not tocados:
