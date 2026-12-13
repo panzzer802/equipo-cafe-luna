@@ -82,7 +82,10 @@ def escribir(nombre, datos):
 
 
 def sh(*cmd, check=True):
-    r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+    try:
+        r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+    except FileNotFoundError:
+        raise RuntimeError(f"No encontré el programa '{cmd[0]}'. Instálalo y vuelve a intentar.")
     if check and r.returncode != 0:
         raise RuntimeError(f"Falló `{' '.join(cmd)}`: {r.stderr.strip() or r.stdout.strip()}")
     return r.stdout.strip()

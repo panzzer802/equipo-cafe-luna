@@ -3,25 +3,70 @@
     {
       "nombre": "Bebidas calientes",
       "productos": [
-        { "nombre": "Americano", "descripcion": "Café de grano de Veracruz", "precio": 35, "disponible": true },
-        { "nombre": "Latte", "descripcion": "Espresso con leche vaporizada", "precio": 55, "disponible": true },
-        { "nombre": "Capuchino", "descripcion": "Espresso, leche y mucha espuma", "precio": 50, "disponible": true },
-        { "nombre": "Chocolate caliente", "descripcion": "Chocolate de Oaxaca con leche", "precio": 45, "disponible": true }
+        {
+          "nombre": "Americano",
+          "descripcion": "Café de grano de Veracruz",
+          "precio": 35,
+          "disponible": true
+        },
+        {
+          "nombre": "Latte",
+          "descripcion": "Espresso con leche vaporizada",
+          "precio": 55,
+          "disponible": true
+        },
+        {
+          "nombre": "Capuchino",
+          "descripcion": "Espresso, leche y mucha espuma",
+          "precio": 50,
+          "disponible": true
+        },
+        {
+          "nombre": "Chocolate caliente",
+          "descripcion": "Chocolate de Oaxaca con leche",
+          "precio": 45,
+          "disponible": true
+        }
       ]
     },
     {
       "nombre": "Bebidas frías",
       "productos": [
-        { "nombre": "Frappé de moka", "descripcion": "Café, chocolate y hielo", "precio": 65, "disponible": true },
-        { "nombre": "Cold brew", "descripcion": "Café infusionado en frío 18 horas", "precio": 60, "disponible": false }
+        {
+          "nombre": "Frappé de moka",
+          "descripcion": "Café, chocolate y hielo",
+          "precio": 65,
+          "disponible": true
+        },
+        {
+          "nombre": "Cold brew",
+          "descripcion": "Café infusionado en frío 18 horas",
+          "precio": 60,
+          "disponible": false
+        }
       ]
     },
     {
       "nombre": "Panadería",
       "productos": [
-        { "nombre": "Concha", "descripcion": "Pan dulce tradicional", "precio": 20, "disponible": true },
-        { "nombre": "Croissant", "descripcion": "Hojaldrado con mantequilla", "precio": 38, "disponible": true },
-        { "nombre": "Pay de queso", "descripcion": "Rebanada con frutos rojos", "precio": 55, "disponible": true }
+        {
+          "nombre": "Concha",
+          "descripcion": "Pan dulce tradicional",
+          "precio": 20,
+          "disponible": true
+        },
+        {
+          "nombre": "Croissant",
+          "descripcion": "Hojaldrado con mantequilla",
+          "precio": 38,
+          "disponible": true
+        },
+        {
+          "nombre": "Pay de queso",
+          "descripcion": "Rebanada con frutos rojos",
+          "precio": 55,
+          "disponible": true
+        }
       ]
     }
   ]
