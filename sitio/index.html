@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Luna</title>
+  <meta name="description" content="Menú, horario y promociones de Café Luna">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1 id="nombre">Café Luna</h1>
+    <p id="eslogan"></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-promo" class="promo">
+      <h2 id="titulo-promo">Promoción del día</h2>
+      <p id="promocion"></p>
+    </section>
+
+    <section aria-labelledby="titulo-menu">
+      <h2 id="titulo-menu">Menú</h2>
+      <div id="menu"><p>Cargando menú…</p></div>
+    </section>
+
+    <section aria-labelledby="titulo-horario">
+      <h2 id="titulo-horario">Horario</h2>
+      <table id="horario">
+        <caption class="oculto">Horario de apertura por día</caption>
+        <thead><tr><th scope="col">Día</th><th scope="col">Abre</th><th scope="col">Cierra</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="titulo-contacto" class="contacto">
+      <h2 id="titulo-contacto">Contacto</h2>
+      <a id="boton-llamar" class="boton" href="#">Llamar</a>
+    </section>
+  </main>
+
+  <footer><p>© Café Luna — sitio de demostración (negocio ficticio)</p></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

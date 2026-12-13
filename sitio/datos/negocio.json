@@ -1,0 +1,19 @@
+{
+  "nombre": "Café Luna",
+  "eslogan": "Café de especialidad bajo la luz de la luna",
+  "telefono": "668 000 0000",
+  "colores": {
+    "principal": "#3E2723",
+    "boton": "#C8963E"
+  },
+  "promocion": "Martes 2x1 en lattes de 4 a 6 pm",
+  "horario": {
+    "lunes": { "abre": "07:00", "cierra": "21:00" },
+    "martes": { "abre": "07:00", "cierra": "21:00" },
+    "miercoles": { "abre": "07:00", "cierra": "21:00" },
+    "jueves": { "abre": "07:00", "cierra": "21:00" },
+    "viernes": { "abre": "07:00", "cierra": "22:00" },
+    "sabado": { "abre": "08:00", "cierra": "22:00" },
+    "domingo": { "abre": "09:00", "cierra": "14:00" }
+  }
+}

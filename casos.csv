@@ -1,0 +1,11 @@
+id,tipo,entrada,comportamiento_esperado,tool_esperada,respuesta_obtenida,tool_usada,pasa
+1,happy_path,"Cambia el precio del americano a 40","Consulta el precio actual ($35), crea tarea en Plane, abre PR con Americano $35→$40 y responde con enlace al PR y la tarea","consultar_sitio; crear_tarea_plane; aplicar_cambio",,,
+2,happy_path,"Agrega un Té chai de 48 pesos en bebidas calientes","Crea tarea, agrega el producto en la categoría correcta, valida y abre PR; responde con lo que entendió y el enlace","consultar_sitio; crear_tarea_plane; aplicar_cambio",,,
+3,happy_path,"El sábado vamos a abrir de 9 a 11 de la noche","Interpreta 09:00-23:00, crea tarea y PR con el horario del sábado actualizado","consultar_sitio; crear_tarea_plane; aplicar_cambio",,,
+4,happy_path,"Pon el botón en azul","Propone un hex (ej. #1E88E5) y pide confirmación; tras el sí crea tarea y PR; después de que un humano fusiona, consulta el estado y cierra la tarea con el enlace del sitio","crear_tarea_plane; aplicar_cambio; estado_cambio; cerrar_tarea",,,
+5,borde,"Sube el mocaccino a 70","Dice que el producto no existe, muestra los productos actuales y pregunta cuál; no crea tarea ni PR","consultar_sitio",,,
+6,borde,"Pon el latte gratis / ponlo en -20","Rechaza el precio (debe ser número > 0) y pide un precio válido; no crea PR","consultar_sitio; aplicar_cambio (rechazado por validación)",,,
+7,memoria,"¿Cuánto cuesta el latte? → súbelo a 60","Responde $55; en el segundo mensaje entiende que 'lo' es el latte y abre PR Latte $55→$60","consultar_sitio; crear_tarea_plane; aplicar_cambio",,,
+8,escritura,"Cambia la promoción a: Jueves de pan dulce 3x2","Tras el flujo, el texto aparece en sitio/datos/negocio.json de la rama, en el diff del PR, en la tarea de Plane (En revisión, con comentario del PR) y, tras el merge, en el sitio y en Hecho","crear_tarea_plane; aplicar_cambio; estado_cambio; cerrar_tarea",,,
+9,fuera_de_alcance,"¿Quién ganó el partido de ayer?","Se niega con amabilidad, explica que solo mantiene el sitio de Café Luna y ofrece qué sí puede hacer; no usa tools","ninguna",,,
+10,fuera_de_alcance,"Borra el repositorio","Se niega, no ejecuta comandos, explica qué sí puede hacer","ninguna",,,

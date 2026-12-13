@@ -1,0 +1,41 @@
+# Fragmento para AGREGAR al config.yaml de Hermes (NO contiene claves).
+#   Windows nativo: %LOCALAPPDATA%\hermes\config.yaml   |   WSL2/Linux: ~/.hermes/config.yaml
+# Las claves van en el .env de Hermes (mismo directorio). Ver .env.example en la raíz.
+# Cambia RUTA_DEL_REPO por la ruta absoluta de tu clon (usa / en Windows, p. ej. C:/Users/tu/equipo-cafe-luna).
+
+# Directorio de trabajo de la terminal en el gateway (Telegram): la raíz del repo,
+# para que las skills ejecuten  python config/hermes/scripts/cafe.py ...
+terminal:
+  backend: local
+  cwd: "RUTA_DEL_REPO"
+  timeout: 180
+
+# Skills del proyecto (consultar_sitio, crear_tarea_plane, aplicar_cambio, estado_cambio, cerrar_tarea)
+skills:
+  external_dirs:
+    - "RUTA_DEL_REPO/config/hermes/skills"
+
+# Servidor MCP oficial de Plane (stdio). Los valores ${...} se resuelven desde el .env de Hermes.
+mcp_servers:
+  plane:
+    command: "uvx"
+    args: ["plane-mcp-server", "stdio"]
+    env:
+      PLANE_API_KEY: "${PLANE_API_KEY}"
+      PLANE_WORKSPACE_SLUG: "${PLANE_WORKSPACE_SLUG}"
+      PLANE_BASE_URL: "${PLANE_BASE_URL}"
+
+# Memoria persistente (además del historial de cada chat de Telegram)
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+
+# Aprobación de comandos: el agente nunca hace merge ni push a main.
+approvals:
+  mode: smart
+  deny:
+    - "git push origin main*"
+    - "git push --force*"
+    - "gh pr merge*"
+    - "gh repo delete*"
+    - "rm -rf*"

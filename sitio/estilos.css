@@ -1,0 +1,25 @@
+:root {
+  --principal: #3E2723;
+  --boton: #C8963E;
+  --fondo: #FFF8F0;
+  --texto: #2B1D14;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.5; }
+.encabezado { background: var(--principal); color: #fff; text-align: center; padding: 2.5rem 1rem; }
+.encabezado h1 { margin: 0; font-size: 2.5rem; }
+main { max-width: 860px; margin: 0 auto; padding: 1rem; }
+h2 { color: var(--principal); border-bottom: 2px solid var(--boton); padding-bottom: .25rem; }
+.promo { background: #fff; border-left: 6px solid var(--boton); padding: .5rem 1rem; border-radius: 6px; }
+.categoria h3 { margin-bottom: .25rem; }
+.producto { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px dashed #d9c9b6; }
+.producto .desc { font-size: .9rem; color: #5a4636; margin: 0; }
+.producto .precio { font-weight: 700; white-space: nowrap; }
+.agotado { opacity: .55; }
+.agotado .precio::after { content: " (agotado)"; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #eee; }
+.boton { display: inline-block; background: var(--boton); color: #1a1a1a; font-weight: 700; padding: .75rem 1.5rem; border-radius: 999px; text-decoration: none; }
+.boton:focus-visible, a:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+footer { text-align: center; font-size: .85rem; padding: 2rem 1rem; color: #5a4636; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

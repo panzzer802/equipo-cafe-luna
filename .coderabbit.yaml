@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "es-MX"
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "sitio/datos/**/*.json"
+      instructions: |
+        Revisa que el JSON sea válido y coherente con tests/validar_datos.py:
+        precios numéricos mayores a 0, colores en formato #RRGGBB, horarios HH:MM
+        con apertura antes del cierre, campos obligatorios presentes, sin productos duplicados.
+        Señala precios sospechosos (por ejemplo, un cambio de 55 a 5500) y contraste
+        insuficiente entre el color del botón y su texto.
+    - path: "sitio/**/*.{html,css,js}"
+      instructions: |
+        Revisa accesibilidad básica: lang en <html>, jerarquía de encabezados,
+        texto alternativo en imágenes, contraste de colores, foco visible y
+        enlaces/botones con texto descriptivo.
+    - path: "**/*"
+      instructions: |
+        Verifica que no se incluyan claves, tokens ni secretos (API keys, tokens de bots,
+        claves de Plane, archivos .env). Si encuentras uno, márcalo como crítico.
